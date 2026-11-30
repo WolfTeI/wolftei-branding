@@ -11,6 +11,9 @@ desktop.ini
 .env.*
 !.env.example
 
+# Repositorio especial anidado (WolfTeI/WolfTeI)
+/WolfTeI/
+
 # Temporales / cache de herramientas y tests
 __pycache__/
 *.pyc
