@@ -6,9 +6,9 @@
  */
 
 const PUBLIC_LOGO_URL =
-  'https://raw.githubusercontent.com/WolfTeI/wolftei-branding/main/assets/logos/wolftei-isotipo-signature.png';
+  'https://raw.githubusercontent.com/WolfTeI/wolftei-branding/main/assets/logos/wolftei-signature-badge.png';
 
-const LOCAL_LOGO_RELATIVE = '../assets/logos/wolftei-isotipo-signature.png';
+const LOCAL_LOGO_RELATIVE = '../assets/logos/wolftei-signature-badge.png';
 
 /**
  * Servicio Singleton para gestionar la vista previa y copiado de la firma.

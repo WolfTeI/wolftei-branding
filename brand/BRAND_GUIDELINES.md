@@ -24,14 +24,15 @@
 | :--- | :--- | :--- | :--- |
 | `assets/logos/wolftei-isotipo-master.webp` | Archivo maestro para diseño e impresión | Transparente | 2800 × 2800 px |
 | `assets/logos/wolftei-isotipo-512.png` | Web, documentos, presentaciones y apps | Transparente | 512 × 512 px |
-| `assets/logos/wolftei-isotipo-signature.png` | Firma de correo HTML (renderizar a 88–96 px en HiDPI) | Transparente | 192 × 192 px |
+| `assets/logos/wolftei-isotipo-signature.png` | Isotipo base transparente para composiciones | Transparente | 192 × 192 px |
+| `assets/logos/wolftei-signature-badge.png` | Panel chevron azul marino para firma de correo | Azul marino `#0C184A`→`#183082` + corte transparente | 304 × 352 px |
 | `assets/logos/favicon.ico` | Ícono de navegador para sitios web | Multi-resolución | `.ico` |
 | `social/wolftei-avatar-dark-1024.png` | Fotos de perfil (GitHub, LinkedIn, Instagram, WhatsApp) | Oscuro `#060913` | 1024 × 1024 px |
 | `social/wolftei-avatar-dark-256.png` | Avatar histórico optimizado para miniaturas | Oscuro `#030303` | 256 × 256 px |
 
 ### Reglas de uso del logo
 1. **Nunca apoyar el isotipo sobre fondos blancos o muy claros:** El lobo blanco sobresale intencionalmente fuera del círculo azul (`#1F2685`), por lo que sobre fondo blanco las puntas y orejas se pierden.
-2. **Fondos permitidos para el isotipo transparente** (`wolftei-isotipo-master.webp` / `.png`): Utilizar siempre sobre `#060913` (Midnight Wolf), negro o superficies oscuras con alto contraste (como en banners, headers oscuros o el bloque izquierdo de la firma de correo).
+2. **Fondos permitidos para el isotipo transparente** (`wolftei-isotipo-master.webp` / `.png`): Utilizar siempre sobre **azul marino profundo (`#0C184A` → `#162C7A`)** con un halo sutil cian detrás del círculo para separarlo del fondo (como en el banner web y en `wolftei-signature-badge.png`), o sobre superficies oscuras (`#060913`) de alto contraste.
 3. **Avatares con fondo oscuro integrado** (`social/wolftei-avatar-dark-*.png`): Indicados para fotos de perfil en redes sociales con recorte circular o cuadrado.
 4. No deformar proporciones, no cambiar el azul del círculo del isotipo ni recortar los trazos que sobresalen del perímetro circular.
 
@@ -44,7 +45,8 @@ Colores medidos directamente sobre el isotipo maestro, el banner y la web oficia
 | Rol | Nombre | HEX | RGB | Uso |
 | :--- | :--- | :--- | :--- | :--- |
 | **Primario Marca** | Azul WolfTeI | `#1F2685` | `31, 38, 133` | Círculo del isotipo, encabezados de firma, acentos institucionales |
-| **Acento Tech** | Cian Circuito | `#23A8E4` | `35, 168, 228` | Detalles tecnológicos, divisores, links destacados sobre oscuro |
+| **Fondo Institucional** | Azul Marino Profundo | `#0C184A` → `#183082` | `12, 24, 74` | Panel chevron de firma de correo, tarjetas y fondos corporativos |
+| **Acento Tech** | Cian Circuito | `#23A8E4` | `35, 168, 228` | Detalles tecnológicos, divisores, filete diagonal y halos |
 | **Primario UI Web** | Índigo WolfTeI | `#3F51B5` | `63, 81, 181` | Botones, componentes UI en `wolftei.com.ar` |
 | **Secundario UI** | Azul Digital | `#1976D2` | `25, 118, 210` | Enlaces en fondo claro, estados activos e íconos |
 | **Neutro Claro** | Blanco Puro | `#FFFFFF` | `255, 255, 255` | Lobo del isotipo, fondos limpios, texto sobre oscuro |

@@ -30,6 +30,7 @@ class TestWolfTeIBranding(unittest.TestCase):
             "assets/logos/wolftei-isotipo-master.webp",
             "assets/logos/wolftei-isotipo-512.png",
             "assets/logos/wolftei-isotipo-signature.png",
+            "assets/logos/wolftei-signature-badge.png",
             "assets/logos/favicon.ico",
             "assets/banners/wolftei-banner-web.webp",
             "assets/banners/wolftei-banner-dark.webp",
@@ -50,17 +51,22 @@ class TestWolfTeIBranding(unittest.TestCase):
             self.assertGreater(full_path.stat().st_size, 0, f"Archivo vacío: {rel_path}")
 
     def test_signature_png_dimensions_and_alpha_header(self) -> None:
-        """Valida que `wolftei-isotipo-signature.png` sea PNG RGBA de 192x192 px."""
-        png_path = REPO_ROOT / "assets/logos/wolftei-isotipo-signature.png"
-        data = png_path.read_bytes()
-        self.assertTrue(data.startswith(b"\x89PNG\r\n\x1a\n"), "Cabecera PNG inválida")
-        # El chunk IHDR comienza en el byte 16: ancho (4B), alto (4B), bit depth (1B), color type (1B)
-        width, height, _depth, color_type = struct.unpack(">IIBB", data[16:26])
-        self.assertEqual((width, height), (192, 192))
-        self.assertEqual(color_type, 6, "El PNG de firma debe tener canal alfa (RGBA)")
+        """Valida que los PNGs de firma tengan formato RGBA y dimensiones esperadas."""
+        expected_pngs = {
+            "assets/logos/wolftei-isotipo-signature.png": (192, 192),
+            "assets/logos/wolftei-signature-badge.png": (304, 352),
+        }
+        for rel_path, expected_size in expected_pngs.items():
+            png_path = REPO_ROOT / rel_path
+            data = png_path.read_bytes()
+            self.assertTrue(data.startswith(b"\x89PNG\r\n\x1a\n"), f"Cabecera PNG inválida: {rel_path}")
+            # El chunk IHDR comienza en el byte 16: ancho (4B), alto (4B), bit depth (1B), color type (1B)
+            width, height, _depth, color_type = struct.unpack(">IIBB", data[16:26])
+            self.assertEqual((width, height), expected_size, f"Dimensiones inesperadas en {rel_path}")
+            self.assertEqual(color_type, 6, f"El PNG debe tener canal alfa (RGBA): {rel_path}")
 
     def test_signature_html_contract_and_security(self) -> None:
-        """Comprueba datos corporativos, eslogan unificado y ausencia de código activo en la firma."""
+        """Comprueba datos corporativos, eslogan unificado, ausencia de redes sociales y seguridad."""
         sig_html = (REPO_ROOT / "email-signature/signature.html").read_text(encoding="utf-8")
 
         required_snippets = [
@@ -70,22 +76,14 @@ class TestWolfTeIBranding(unittest.TestCase):
             "+54 9 11 7812-8754",
             "https://wolftei.com.ar",
             "https://wa.me/5491178128754",
-            "https://github.com/WolfTeI",
-            "https://www.linkedin.com/company/wolftei/",
-            "https://www.instagram.com/wolftei.software/",
             "Transformando ideas en soluciones digitales.",
-            "https://raw.githubusercontent.com/WolfTeI/wolftei-branding/main/assets/logos/wolftei-isotipo-signature.png",
-            "background-color:#060913",
+            "https://raw.githubusercontent.com/WolfTeI/wolftei-branding/main/assets/logos/wolftei-signature-badge.png",
         ]
         for snippet in required_snippets:
             self.assertIn(snippet, sig_html, f"Falta dato esperado en signature.html: {snippet}")
 
-        # El contenedor inmediato del logo debe usar fondo oscuro (#060913), nunca blanco
-        self.assertRegex(
-            sig_html,
-            r'style="[^"]*background-color:#060913[^"]*"[^>]*>\s*<a[^>]*>\s*<img[^>]*wolftei-isotipo-signature\.png',
-            "El contenedor del isotipo debe tener fondo oscuro #060913",
-        )
+        for removed_social in ("LinkedIn", "Instagram", "Facebook", "GitHub"):
+            self.assertNotIn(removed_social, sig_html, f"No deben incluirse redes sociales: {removed_social}")
 
         lower_html = sig_html.lower()
         self.assertNotIn("<script", lower_html, "La firma HTML no debe contener scripts")
@@ -98,7 +96,8 @@ class TestWolfTeIBranding(unittest.TestCase):
         preview_html = (REPO_ROOT / "email-signature/preview.html").read_text(encoding="utf-8")
         self.assertIn('href="./preview.css"', preview_html)
         self.assertIn('src="./preview.js"', preview_html)
-        self.assertIn("background-color:#060913", preview_html)
+        self.assertIn("wolftei-signature-badge.png", preview_html)
+        self.assertNotIn("LinkedIn", preview_html)
         self.assertNotIn("<style", preview_html.lower())
         self.assertIsNone(
             re.search(r"<script(?![^>]*\bsrc=)[^>]*>", preview_html, re.IGNORECASE),
