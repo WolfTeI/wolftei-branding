@@ -39,6 +39,8 @@ class TestWolfTeIBranding(unittest.TestCase):
             "assets/motion/wolftei-banner-reveal.mp4",
             "social/wolftei-avatar-dark-256.png",
             "social/wolftei-avatar-dark-1024.png",
+            "email-signature/wolftei-signature-carlos.png",
+            "email-signature/wolftei-signature-carlos-2x.png",
             "email-signature/signature.html",
             "email-signature/preview.html",
             "email-signature/preview.css",
@@ -51,19 +53,21 @@ class TestWolfTeIBranding(unittest.TestCase):
             self.assertGreater(full_path.stat().st_size, 0, f"Archivo vacío: {rel_path}")
 
     def test_signature_png_dimensions_and_alpha_header(self) -> None:
-        """Valida que los PNGs de firma tengan formato RGBA y dimensiones esperadas."""
+        """Valida formato y dimensiones exactas de todos los PNGs generados para firma."""
         expected_pngs = {
-            "assets/logos/wolftei-isotipo-signature.png": (192, 192),
-            "assets/logos/wolftei-signature-badge.png": (304, 352),
+            "assets/logos/wolftei-isotipo-signature.png": ((192, 192), 6),
+            "assets/logos/wolftei-signature-badge.png": ((304, 352), 6),
+            "email-signature/wolftei-signature-carlos.png": ((540, 176), 2),
+            "email-signature/wolftei-signature-carlos-2x.png": ((1080, 352), 2),
         }
-        for rel_path, expected_size in expected_pngs.items():
+        for rel_path, (expected_size, expected_color_type) in expected_pngs.items():
             png_path = REPO_ROOT / rel_path
             data = png_path.read_bytes()
             self.assertTrue(data.startswith(b"\x89PNG\r\n\x1a\n"), f"Cabecera PNG inválida: {rel_path}")
             # El chunk IHDR comienza en el byte 16: ancho (4B), alto (4B), bit depth (1B), color type (1B)
             width, height, _depth, color_type = struct.unpack(">IIBB", data[16:26])
             self.assertEqual((width, height), expected_size, f"Dimensiones inesperadas en {rel_path}")
-            self.assertEqual(color_type, 6, f"El PNG debe tener canal alfa (RGBA): {rel_path}")
+            self.assertEqual(color_type, expected_color_type, f"Color type inesperado en {rel_path}")
 
     def test_signature_html_contract_and_security(self) -> None:
         """Comprueba datos corporativos, eslogan unificado, ausencia de redes sociales y seguridad."""

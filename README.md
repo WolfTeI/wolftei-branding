@@ -18,7 +18,9 @@ wolftei-branding/
 ├── brand/
 │   └── BRAND_GUIDELINES.md # Paleta oficial, tipografías, eslogan y reglas de uso
 ├── email-signature/
-│   ├── signature.html      # Firma HTML lista para Gmail, Outlook, Thunderbird y Webmail
+│   ├── wolftei-signature-carlos.png    # Firma lista como imagen (540×176 px)
+│   ├── wolftei-signature-carlos-2x.png # Versión Retina 2x (1080×352 px)
+│   ├── signature.html      # Firma HTML lista para clientes con soporte HTML
 │   ├── preview.html        # Vista previa interactiva con botón de copiado rápido
 │   ├── preview.css         # Estilos de la página de vista previa
 │   ├── preview.js          # Lógica de copiado enriquecido (HTML + texto plano)
