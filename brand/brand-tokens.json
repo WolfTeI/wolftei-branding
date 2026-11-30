@@ -112,6 +112,109 @@
       "layout": "centered",
       "size": [1080, 1080],
       "showUrl": true
+    },
+    "whatsappFlyer": {
+      "path": "social/flyers/wolftei-flyer-servicios-4x5.png",
+      "layout": "flyer",
+      "size": [1080, 1350]
     }
+  },
+  "marketing": {
+    "servicePostSize": [1080, 1080],
+    "highlightCoverSize": [1080, 1920],
+    "services": [
+      {
+        "slug": "desarrollo-web",
+        "path": "social/posts/service-desarrollo-web.png",
+        "tag": "PRESENCIA WEB & CONVERSIÓN",
+        "title": "Sitios Web & Landing Pages",
+        "summary": "Sitios rápidos, responsivos, optimizados para SEO y con seguridad integrada.",
+        "subtitle": "Rápidos, 100% responsivos, optimizados para SEO y con seguridad integrada desde el primer día.",
+        "bullets": ["Diseño a medida", "Velocidad y SEO técnico", "SSL y buenas prácticas"],
+        "icon": "web"
+      },
+      {
+        "slug": "webapps",
+        "path": "social/posts/service-webapps.png",
+        "tag": "SISTEMAS & WEBAPPS A MEDIDA",
+        "title": "Sistemas Web Escalables",
+        "summary": "Arquitectura sólida, roles de acceso y bases de datos listas para escalar.",
+        "subtitle": "El código genérico resuelve cómo se ve, pero ignora cómo se defiende. Construimos arquitectura real.",
+        "bullets": ["Control de accesos y roles", "Bases de datos consistentes", "Escalabilidad garantizada"],
+        "icon": "layers"
+      },
+      {
+        "slug": "escritorio",
+        "path": "social/posts/service-escritorio.png",
+        "tag": "SOFTWARE DE ESCRITORIO",
+        "title": "Alto Rendimiento Nativo",
+        "summary": "Software modular, ágil y robusto para operar todos los días sin cuellos de botella.",
+        "subtitle": "Aplicaciones diseñadas para operar todos los días sin colapsar cuando tu empresa crece.",
+        "bullets": ["Arquitectura modular", "Ejecución ágil y offline", "Integración con hardware"],
+        "icon": "desktop"
+      },
+      {
+        "slug": "android",
+        "path": "social/posts/service-android.png",
+        "tag": "APPS MÓVILES ANDROID",
+        "title": "Movilidad Conectada al Negocio",
+        "summary": "Aplicaciones móviles integradas con APIs y la lógica operativa de tu empresa.",
+        "subtitle": "Apps pensadas con criterio técnico para cuidar la lógica operativa y financiera de tu empresa.",
+        "bullets": ["Sincronización con APIs", "Experiencia fluida en campo", "Seguridad de sesiones"],
+        "icon": "mobile"
+      },
+      {
+        "slug": "ciberseguridad",
+        "path": "social/posts/service-ciberseguridad.png",
+        "tag": "BACKEND & CIBERSEGURIDAD",
+        "title": "Seguridad Desde el Diseño",
+        "summary": "APIs protegidas bajo estándares ISO/IEC 27001 y OWASP desde el núcleo.",
+        "subtitle": "Alineados con ISO/IEC 27001 y OWASP para evitar filtraciones, accesos indebidos y caídas críticas.",
+        "bullets": ["Validación estricta de datos", "Cifrado moderno (AES/Argon2)", "Auditoría y mitigación"],
+        "icon": "shield"
+      },
+      {
+        "slug": "calipso-erp",
+        "path": "social/posts/service-calipso-erp.png",
+        "tag": "INTEGRACIÓN CALIPSO ERP",
+        "title": "Automatización Empresarial",
+        "summary": "Sincronización directa de sistemas web, móviles y tableros con Calipso ERP.",
+        "subtitle": "Conectamos tus plataformas web, móviles y reportes directamente con Calipso ERP sin carga manual.",
+        "bullets": ["Sincronización confiable", "Menos errores operativos", "Tableros y trazabilidad"],
+        "icon": "erp"
+      }
+    ],
+    "highlights": [
+      {
+        "slug": "servicios",
+        "path": "social/highlights/highlight-servicios.png",
+        "label": "SERVICIOS",
+        "icon": "layers"
+      },
+      {
+        "slug": "seguridad",
+        "path": "social/highlights/highlight-seguridad.png",
+        "label": "SEGURIDAD",
+        "icon": "shield"
+      },
+      {
+        "slug": "erp",
+        "path": "social/highlights/highlight-erp.png",
+        "label": "CALIPSO ERP",
+        "icon": "erp"
+      },
+      {
+        "slug": "proyectos",
+        "path": "social/highlights/highlight-proyectos.png",
+        "label": "PROYECTOS",
+        "icon": "code"
+      },
+      {
+        "slug": "contacto",
+        "path": "social/highlights/highlight-contacto.png",
+        "label": "CONTACTO",
+        "icon": "contact"
+      }
+    ]
   }
 }

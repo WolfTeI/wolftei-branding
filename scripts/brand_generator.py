@@ -8,11 +8,14 @@ determinística los banners, wallpapers, avatares y portadas de redes.
 
 from __future__ import annotations
 
+import argparse
 import json
 from pathlib import Path
 from typing import Any
 
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
+
+from marketing_renderer import render_highlight_cover, render_service_post, render_whatsapp_flyer
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_TOKENS_PATH = REPO_ROOT / "brand" / "brand-tokens.json"
@@ -329,13 +332,76 @@ class WolfTeIBrandGenerator:
                 )
             elif layout == "avatar":
                 self.render_navy_avatar(width, dest)
+            elif layout == "flyer":
+                render_whatsapp_flyer(self, width, height, dest)
             else:
                 raise ValueError(f"Layout desconocido en brand-tokens.json: {layout}")
             generated.append(dest)
+
+        marketing = self.tokens.get("marketing", {})
+        post_w, post_h = marketing.get("servicePostSize", [1080, 1080])
+        for srv in marketing.get("services", []):
+            dest = self.root_dir / srv["path"]
+            render_service_post(
+                self,
+                post_w,
+                post_h,
+                dest,
+                tag=srv["tag"],
+                title=srv["title"],
+                subtitle=srv["subtitle"],
+                bullets=srv.get("bullets", []),
+                icon=srv.get("icon", "layers"),
+            )
+            generated.append(dest)
+
+        hl_w, hl_h = marketing.get("highlightCoverSize", [1080, 1920])
+        for hl in marketing.get("highlights", []):
+            dest = self.root_dir / hl["path"]
+            render_highlight_cover(
+                self,
+                hl_w,
+                hl_h,
+                dest,
+                label=hl["label"],
+                icon=hl["icon"],
+            )
+            generated.append(dest)
+
         return generated
 
 
+def parse_args() -> argparse.Namespace:
+    """Parsea argumentos CLI para regeneración total o creación de un post puntual."""
+    parser = argparse.ArgumentParser(description="Generador oficial de identidad WolfTeI.")
+    parser.add_argument("--post", help="Título para generar una placa cuadrada 1080x1080 puntual.")
+    parser.add_argument("--subtitle", default="", help="Bajada descriptiva de la placa.")
+    parser.add_argument("--tag", default="SOLUCIONES DIGITALES", help="Etiqueta superior de la placa.")
+    parser.add_argument("--bullets", nargs="*", default=[], help="Hasta 3 puntos clave de la placa.")
+    parser.add_argument("--icon", default="layers", help="Ícono geométrico (web, layers, desktop, mobile, shield, erp, code, contact).")
+    parser.add_argument("--out", help="Ruta de salida para la placa puntual.")
+    return parser.parse_args()
+
+
 if __name__ == "__main__":
+    args = parse_args()
     generator = WolfTeIBrandGenerator()
-    for path in generator.generate_all():
-        print("Generated:", path.relative_to(REPO_ROOT))
+    if args.post:
+        out_path = Path(args.out) if args.out else (REPO_ROOT / "social" / "posts" / "custom-post.png")
+        if not out_path.is_absolute():
+            out_path = REPO_ROOT / out_path
+        render_service_post(
+            generator,
+            1080,
+            1080,
+            out_path,
+            tag=args.tag,
+            title=args.post,
+            subtitle=args.subtitle,
+            bullets=args.bullets,
+            icon=args.icon,
+        )
+        print("Generated custom post:", out_path)
+    else:
+        for path in generator.generate_all():
+            print("Generated:", path.relative_to(REPO_ROOT))

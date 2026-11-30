@@ -26,6 +26,7 @@ if str(REPO_ROOT / "scripts") not in sys.path:
     sys.path.insert(0, str(REPO_ROOT / "scripts"))
 
 from brand_generator import WolfTeIBrandGenerator, hex_to_rgb  # noqa: E402
+from marketing_renderer import render_highlight_cover, render_service_post, wrap_text  # noqa: E402
 
 
 class TestWolfTeIBranding(unittest.TestCase):
@@ -43,6 +44,7 @@ class TestWolfTeIBranding(unittest.TestCase):
             "brand/fonts/PlusJakartaSans-Regular.ttf",
             "brand/fonts/PlusJakartaSans-SemiBold.ttf",
             "scripts/brand_generator.py",
+            "scripts/marketing_renderer.py",
             "assets/logos/wolftei-isotipo-master.webp",
             "assets/logos/wolftei-isotipo-512.png",
             "assets/logos/wolftei-isotipo-signature.png",
@@ -88,6 +90,19 @@ class TestWolfTeIBranding(unittest.TestCase):
                     spec["size"],
                     f"Dimensiones incorrectas para {key} ({spec['path']})",
                 )
+
+        marketing = tokens["marketing"]
+        for srv in marketing["services"]:
+            srv_path = REPO_ROOT / srv["path"]
+            self.assertTrue(srv_path.is_file(), f"Falta placa de servicio: {srv['path']}")
+            with Image.open(srv_path) as im:
+                self.assertEqual(list(im.size), marketing["servicePostSize"])
+
+        for hl in marketing["highlights"]:
+            hl_path = REPO_ROOT / hl["path"]
+            self.assertTrue(hl_path.is_file(), f"Falta portada highlight: {hl['path']}")
+            with Image.open(hl_path) as im:
+                self.assertEqual(list(im.size), marketing["highlightCoverSize"])
 
     def test_signature_png_dimensions_and_alpha_header(self) -> None:
         """Valida formato y dimensiones exactas de todos los PNGs generados para firma."""
@@ -165,6 +180,31 @@ class TestWolfTeIBranding(unittest.TestCase):
             self.assertTrue(tmp_out.is_file())
             with Image.open(tmp_out) as im:
                 self.assertEqual(im.size, (128, 128))
+
+            custom_post = Path(tmp_dir) / "custom_post.png"
+            render_service_post(
+                generator,
+                540,
+                540,
+                custom_post,
+                tag="TEST",
+                title="Título de Prueba",
+                subtitle="Bajada de prueba para validar ajuste de líneas.",
+                bullets=["Uno", "Dos"],
+                icon="shield",
+            )
+            self.assertTrue(custom_post.is_file())
+            with Image.open(custom_post) as im:
+                self.assertEqual(im.size, (540, 540))
+
+            hl_out = Path(tmp_dir) / "highlight.png"
+            render_highlight_cover(generator, 270, 480, hl_out, label="TEST", icon="code")
+            with Image.open(hl_out) as im:
+                self.assertEqual(im.size, (270, 480))
+
+            from PIL import ImageDraw
+            dummy_draw = ImageDraw.Draw(Image.new("RGB", (200, 100)))
+            self.assertEqual(wrap_text(dummy_draw, "", generator._font(generator.body_regular_path, 16), 100), [""])
 
     def test_no_hardcoded_local_paths_or_secrets(self) -> None:
         """Escanea archivos de texto para prevenir fuga de rutas locales absolutas o secretos."""

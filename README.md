@@ -28,10 +28,13 @@ wolftei-branding/
 │   ├── preview.js          # Lógica de copiado enriquecido (HTML + texto plano)
 │   └── README.md           # Guía paso a paso para configurar la firma
 ├── scripts/
-│   └── brand_generator.py  # Generador automático desde brand-tokens.json
+│   ├── brand_generator.py    # Generador automático y CLI desde brand-tokens.json
+│   └── marketing_renderer.py # Renderizador de placas, highlights y flyer 4:5
 ├── social/
 │   ├── covers/             # Portadas de LinkedIn, Facebook y GitHub Social Preview
-│   ├── posts/              # Placas listas para redes sociales
+│   ├── flyers/             # Flyer comercial 4:5 para WhatsApp y redes
+│   ├── highlights/         # 5 portadas 9:16 para Historias Destacadas de Instagram
+│   ├── posts/              # Placa de presentación + 6 placas de servicios (1080×1080)
 │   └── wolftei-avatar-navy-1024.png # Avatar oficial en azul marino + halo cian
 ├── tests/                  # Suite de validación automática de assets, firma y seguridad
 ├── SECURITY_REPORT.md      # Reporte de seguridad de activos estáticos y HTML
@@ -52,10 +55,16 @@ wolftei-branding/
 
 ## Validación y regeneración automática
 
-Para regenerar todos los banners, portadas y avatares a partir de `brand/brand-tokens.json`:
+Para regenerar todos los banners, portadas, avatares, placas y flyer a partir de `brand/brand-tokens.json`:
 
 ```bash
 python scripts/brand_generator.py
+```
+
+Para crear una placa cuadrada puntual (`1080×1080`) desde CLI sin editar código:
+
+```bash
+python scripts/brand_generator.py --post "Nuevo Lanzamiento" --subtitle "Descripción breve." --tag "NOVEDAD" --bullets "Punto 1" "Punto 2" --icon code
 ```
 
 Para verificar que todos los activos, tokens, enlaces, colores y la firma cumplen con los estándares del repositorio:
