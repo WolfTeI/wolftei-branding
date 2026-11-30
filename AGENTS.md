@@ -37,6 +37,7 @@
 - **`tests`**: 1 archivo(s)
 
 ### Últimos commits
+- `af0ed05` (2026-11-30): feat(context): add auto-updating AGENTS.md, project memory, git hook and CI sync
 - `cc64993` (2026-11-30): feat(marketing): add service posts, highlight covers, WhatsApp flyer and CLI renderer
 - `1219619` (2026-11-30): chore: ignore nested WolfTeI profile repository
 - `61506c2` (2026-11-30): feat(brand): add design tokens, official fonts, automated generator and social kit

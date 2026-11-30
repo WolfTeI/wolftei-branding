@@ -108,18 +108,18 @@ Este documento preserva el contexto completo, las decisiones de diseño, el esta
   - `assets/wallpapers/wolftei-wallpaper-2k-clean.jpg`
   - `assets/wallpapers/wolftei-wallpaper-2k.jpeg`
 - **`brand`**: 5 archivo(s)
-  - `brand/brand-tokens.json`
   - `brand/BRAND_GUIDELINES.md`
+  - `brand/brand-tokens.json`
   - `brand/fonts/Exo2-Bold.ttf`
   - `brand/fonts/PlusJakartaSans-Regular.ttf`
   - `brand/fonts/PlusJakartaSans-SemiBold.ttf`
 - **`docs`**: 1 archivo(s)
   - `docs/PROJECT_CONTEXT.md`
 - **`email-signature`**: 7 archivo(s)
+  - `email-signature/README.md`
   - `email-signature/preview.css`
   - `email-signature/preview.html`
   - `email-signature/preview.js`
-  - `email-signature/README.md`
   - `email-signature/signature.html`
   - `email-signature/wolftei-signature-carlos-2x.png`
   - `email-signature/wolftei-signature-carlos.png`
@@ -152,6 +152,7 @@ Este documento preserva el contexto completo, las decisiones de diseño, el esta
   - `tests/test_branding.py`
 
 ### Últimos commits
+- `af0ed05` (2026-11-30): feat(context): add auto-updating AGENTS.md, project memory, git hook and CI sync
 - `cc64993` (2026-11-30): feat(marketing): add service posts, highlight covers, WhatsApp flyer and CLI renderer
 - `1219619` (2026-11-30): chore: ignore nested WolfTeI profile repository
 - `61506c2` (2026-11-30): feat(brand): add design tokens, official fonts, automated generator and social kit
