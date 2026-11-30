@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<!--
+  Archivo: email-signature/preview.html
+  Descripción: Página de vista previa local para visualizar y copiar la firma de correo
+  de WolfTeI con formato HTML enriquecido hacia Gmail, Outlook o Webmail.
+-->
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WolfTeI — Vista Previa de Firma de Correo</title>
+    <link rel="stylesheet" href="./preview.css" />
+  </head>
+  <body class="signature-page">
+    <main class="signature-page__container">
+      <header class="signature-header">
+        <h1 class="signature-header__title">Firma de Correo Corporativa — WolfTeI</h1>
+        <p class="signature-header__subtitle">
+          Transformando ideas en soluciones digitales.
+        </p>
+      </header>
+
+      <section class="signature-card" aria-label="Vista previa en tema claro">
+        <div class="signature-card__toolbar">
+          <span class="signature-card__badge">Vista previa (cliente de correo)</span>
+          <div class="signature-card__actions">
+            <button type="button" id="copy-signature-btn" class="signature-card__button">
+              Copiar firma para Gmail / Outlook
+            </button>
+          </div>
+        </div>
+
+        <p id="copy-status" class="signature-card__status" role="status" aria-live="polite"></p>
+
+        <div id="signature-preview" class="signature-card__canvas">
+          <table cellpadding="0" cellspacing="0" border="0" role="presentation" style="border-collapse:collapse;font-family:'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;max-width:560px;width:100%;color:#1E293B;line-height:1.4;">
+            <tr>
+              <td style="padding:14px 16px;background-color:#FFFFFF;border-top:3px solid #1F2685;border-bottom:1px solid #E2E8F0;">
+                <table cellpadding="0" cellspacing="0" border="0" role="presentation" style="border-collapse:collapse;width:100%;">
+                  <tr>
+                    <td valign="middle" width="96" style="padding:4px 16px 4px 0;text-align:center;">
+                      <a href="https://wolftei.com.ar" target="_blank" rel="noopener noreferrer" style="text-decoration:none;border:0;">
+                        <img src="../assets/logos/wolftei-isotipo-signature.png" alt="WolfTeI - Soluciones digitales" width="88" height="88" style="display:block;border:0;outline:none;text-decoration:none;width:88px;height:88px;" />
+                      </a>
+                    </td>
+                    <td width="2" style="background-color:#23A8E4;font-size:0;line-height:0;">&nbsp;</td>
+                    <td valign="middle" style="padding:2px 0 2px 16px;">
+                      <div style="font-size:17px;font-weight:700;color:#1F2685;margin:0 0 2px 0;letter-spacing:0.1px;">
+                        Carlos Alberto Prost
+                      </div>
+                      <div style="font-size:13px;font-weight:600;color:#334155;margin:0 0 8px 0;">
+                        Fundador &amp; Tech Lead <span style="color:#23A8E4;">|</span> <span style="color:#1F2685;">WolfTeI</span>
+                      </div>
+                      <table cellpadding="0" cellspacing="0" border="0" role="presentation" style="border-collapse:collapse;font-size:12.5px;color:#334155;">
+                        <tr>
+                          <td style="padding:1px 0;">
+                            <strong style="color:#1F2685;">Tel / WA:</strong>
+                            <a href="https://wa.me/5491178128754" target="_blank" rel="noopener noreferrer" style="color:#1E293B;text-decoration:none;">+54 9 11 7812-8754</a>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td style="padding:1px 0;">
+                            <strong style="color:#1F2685;">Email:</strong>
+                            <a href="mailto:info@wolftei.com.ar" style="color:#1976D2;text-decoration:none;">info@wolftei.com.ar</a>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td style="padding:1px 0;">
+                            <strong style="color:#1F2685;">Web:</strong>
+                            <a href="https://wolftei.com.ar" target="_blank" rel="noopener noreferrer" style="color:#1976D2;text-decoration:none;">wolftei.com.ar</a>
+                            <span style="color:#94A3B8;"> &middot; </span>
+                            <span style="color:#64748B;">Buenos Aires, Argentina</span>
+                          </td>
+                        </tr>
+                      </table>
+                      <div style="margin:8px 0 0 0;font-size:12px;font-weight:600;">
+                        <a href="https://www.linkedin.com/company/wolftei/" target="_blank" rel="noopener noreferrer" style="color:#1F2685;text-decoration:none;">LinkedIn</a>
+                        <span style="color:#CBD5E1;"> &bull; </span>
+                        <a href="https://github.com/WolfTeI" target="_blank" rel="noopener noreferrer" style="color:#1F2685;text-decoration:none;">GitHub</a>
+                        <span style="color:#CBD5E1;"> &bull; </span>
+                        <a href="https://www.instagram.com/wolftei.software/" target="_blank" rel="noopener noreferrer" style="color:#1F2685;text-decoration:none;">Instagram</a>
+                        <span style="color:#CBD5E1;"> &bull; </span>
+                        <a href="https://www.facebook.com/profile.php?id=61593630560412" target="_blank" rel="noopener noreferrer" style="color:#1F2685;text-decoration:none;">Facebook</a>
+                      </div>
+                    </td>
+                  </tr>
+                </table>
+                <table cellpadding="0" cellspacing="0" border="0" role="presentation" style="border-collapse:collapse;width:100%;margin-top:10px;border-top:1px solid #E2E8F0;">
+                  <tr>
+                    <td style="padding-top:7px;font-size:11.5px;color:#64748B;">
+                      <strong style="color:#1F2685;">WolfTeI</strong> &mdash; Transformando ideas en soluciones digitales.
+                    </td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+          </table>
+        </div>
+      </section>
+
+      <section class="signature-notes" aria-label="Instrucciones de instalación">
+        <h2 class="signature-notes__title">Cómo pegarla en tu correo</h2>
+        <ol class="signature-notes__list">
+          <li>Hacé clic en <strong>Copiar firma para Gmail / Outlook</strong> (la copia incluye la URL pública de GitHub para que la imagen cargue en cualquier destinatario).</li>
+          <li>Abrí la configuración de firma en Gmail, Outlook o Webmail y pegá con <strong>Ctrl + V</strong>.</li>
+          <li>Si tu cliente pide código HTML puro (como Thunderbird o Roundcube), copiá directamente el contenido de <code>signature.html</code>.</li>
+        </ol>
+      </section>
+    </main>
+
+    <script type="module" src="./preview.js"></script>
+  </body>
+</html>

@@ -1,0 +1,134 @@
+/**
+ * Archivo: email-signature/preview.css
+ * Descripción: Hoja de estilos BEM para la página local de vista previa de firma.
+ * Mantiene desacoplada la interfaz de previsualización respecto de los estilos inline
+ * propios de la firma exportable.
+ */
+
+:root {
+  --wolftei-primary: #1f2685;
+  --wolftei-accent: #23a8e4;
+  --wolftei-surface: #ffffff;
+  --wolftei-bg: #f1f5f9;
+  --wolftei-text: #1e293b;
+  --wolftei-muted: #64748b;
+  --wolftei-border: #cbd5e1;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.signature-page {
+  margin: 0;
+  padding: 2rem 1rem;
+  font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background-color: var(--wolftei-bg);
+  color: var(--wolftei-text);
+}
+
+.signature-page__container {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.signature-header {
+  margin-bottom: 1.5rem;
+}
+
+.signature-header__title {
+  margin: 0 0 0.25rem 0;
+  font-size: 1.5rem;
+  color: var(--wolftei-primary);
+}
+
+.signature-header__subtitle {
+  margin: 0;
+  color: var(--wolftei-muted);
+  font-size: 0.95rem;
+}
+
+.signature-card {
+  background-color: var(--wolftei-surface);
+  border: 1px solid var(--wolftei-border);
+  border-radius: 12px;
+  padding: 1.25rem;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+}
+
+.signature-card__toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.signature-card__badge {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--wolftei-primary);
+  background-color: #eef2ff;
+  padding: 0.3rem 0.65rem;
+  border-radius: 999px;
+}
+
+.signature-card__button {
+  appearance: none;
+  border: 0;
+  border-radius: 8px;
+  background-color: var(--wolftei-primary);
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 0.55rem 1rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.signature-card__button:hover {
+  background-color: #161c66;
+}
+
+.signature-card__status {
+  margin: 0 0 0.75rem 0;
+  min-height: 1.2rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #0f766e;
+}
+
+.signature-card__status--error {
+  color: #b91c1c;
+}
+
+.signature-card__canvas {
+  border: 1px dashed var(--wolftei-border);
+  border-radius: 8px;
+  padding: 1rem;
+  background-color: #ffffff;
+  overflow-x: auto;
+}
+
+.signature-notes {
+  margin-top: 1.5rem;
+  padding: 1rem 1.25rem;
+  background-color: var(--wolftei-surface);
+  border: 1px solid var(--wolftei-border);
+  border-radius: 12px;
+}
+
+.signature-notes__title {
+  margin: 0 0 0.5rem 0;
+  font-size: 1rem;
+  color: var(--wolftei-primary);
+}
+
+.signature-notes__list {
+  margin: 0;
+  padding-left: 1.25rem;
+  color: var(--wolftei-text);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}

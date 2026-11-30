@@ -1,0 +1,21 @@
+# Sistema operativo y editores
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+*~
+
+# Entornos y credenciales locales (nunca subir secretos)
+.env
+.env.*
+!.env.example
+
+# Temporales / cache de herramientas y tests
+__pycache__/
+*.pyc
+.pytest_cache/
+node_modules/
+dist/
+*.tmp
+*.log
