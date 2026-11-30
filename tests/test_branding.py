@@ -27,6 +27,7 @@ if str(REPO_ROOT / "scripts") not in sys.path:
 
 from brand_generator import WolfTeIBrandGenerator, hex_to_rgb  # noqa: E402
 from marketing_renderer import render_highlight_cover, render_service_post, wrap_text  # noqa: E402
+from update_context import replace_auto_block, sync_all_context  # noqa: E402
 
 
 class TestWolfTeIBranding(unittest.TestCase):
@@ -36,8 +37,12 @@ class TestWolfTeIBranding(unittest.TestCase):
         """Verifica que todos los activos, tokens, fuentes y documentos clave existan."""
         expected_paths = [
             "README.md",
+            "AGENTS.md",
             "SECURITY_REPORT.md",
             ".gitignore",
+            ".githooks/pre-commit",
+            ".github/workflows/sync-context.yml",
+            "docs/PROJECT_CONTEXT.md",
             "brand/BRAND_GUIDELINES.md",
             "brand/brand-tokens.json",
             "brand/fonts/Exo2-Bold.ttf",
@@ -45,6 +50,7 @@ class TestWolfTeIBranding(unittest.TestCase):
             "brand/fonts/PlusJakartaSans-SemiBold.ttf",
             "scripts/brand_generator.py",
             "scripts/marketing_renderer.py",
+            "scripts/update_context.py",
             "assets/logos/wolftei-isotipo-master.webp",
             "assets/logos/wolftei-isotipo-512.png",
             "assets/logos/wolftei-isotipo-signature.png",
@@ -205,6 +211,38 @@ class TestWolfTeIBranding(unittest.TestCase):
             from PIL import ImageDraw
             dummy_draw = ImageDraw.Draw(Image.new("RGB", (200, 100)))
             self.assertEqual(wrap_text(dummy_draw, "", generator._font(generator.body_regular_path, 16), 100), [""])
+
+    def test_context_sync_and_agents_budget(self) -> None:
+        """Valida que `AGENTS.md` respete el límite de 24 KB y `update_context.py` sea idempotente."""
+        agents_size = (REPO_ROOT / "AGENTS.md").stat().st_size
+        self.assertLess(agents_size, 24000, "AGENTS.md debe mantenerse debajo de 24 KB")
+
+        with tempfile.TemporaryDirectory() as tmp_dir:
+            tmp_root = Path(tmp_dir)
+            (tmp_root / "brand").mkdir()
+            (tmp_root / "docs").mkdir()
+            (tmp_root / "brand" / "brand-tokens.json").write_text(
+                (REPO_ROOT / "brand" / "brand-tokens.json").read_text(encoding="utf-8"),
+                encoding="utf-8",
+            )
+            (tmp_root / "AGENTS.md").write_text(
+                "# Test\n<!-- AUTO-CONTEXT:START -->\nold\n<!-- AUTO-CONTEXT:END -->\n",
+                encoding="utf-8",
+            )
+            (tmp_root / "docs" / "PROJECT_CONTEXT.md").write_text(
+                "# Context\n<!-- AUTO-CONTEXT:START -->\nold\n<!-- AUTO-CONTEXT:END -->\n",
+                encoding="utf-8",
+            )
+
+            first_run = sync_all_context(tmp_root)
+            self.assertEqual(len(first_run), 2)
+            second_run = sync_all_context(tmp_root)
+            self.assertEqual(second_run, [], "Una segunda ejecución inmediata debe ser idempotente")
+
+            sample = tmp_root / "sample.md"
+            sample.write_text("# Sin marcadores", encoding="utf-8")
+            self.assertTrue(replace_auto_block(sample, "contenido"))
+            self.assertIn("<!-- AUTO-CONTEXT:START -->", sample.read_text(encoding="utf-8"))
 
     def test_no_hardcoded_local_paths_or_secrets(self) -> None:
         """Escanea archivos de texto para prevenir fuga de rutas locales absolutas o secretos."""

@@ -29,6 +29,9 @@ Al tratarse de un repositorio de identidad visual sin backend ni base de datos, 
 * **Vista previa desacoplada (`preview.html` + `preview.css` + `preview.js`):**
   * Separación estricta de HTML, CSS y JS sin código ejecutable inline en el documento HTML.
   * Uso de `textContent` y `navigator.clipboard` sin `eval()` ni `innerHTML` sobre entradas dinámicas.
+* **Automatización de contexto (`AGENTS.md`, `scripts/update_context.py`, `.githooks/pre-commit`, `.github/workflows/sync-context.yml`):**
+  * Solo procesa metadatos públicos del repositorio (`brand-tokens.json`, listado de archivos y mensajes de commit) con la biblioteca estándar de Python.
+  * El workflow de GitHub Actions solicita únicamente el permiso mínimo necesario (`contents: write`) sobre `GITHUB_TOKEN`, sin secretos adicionales ni ejecución de scripts externos no fijados.
 * **Cero hardcodeo de secretos y rutas locales:**
   * `.gitignore` bloquea archivos `.env` y temporales.
   * La suite automatizada `tests/test_branding.py` verifica que no existan rutas locales absolutas (`C:\Users\...`) ni patrones de credenciales dentro de los archivos versionados.
