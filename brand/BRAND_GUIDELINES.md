@@ -1,8 +1,9 @@
 # Guía de Identidad Visual — WolfTeI
 
-> **Versión:** 1.0.0  
+> **Versión:** 1.1.0  
 > **Eslogan oficial:** *"Transformando ideas en soluciones digitales."*  
-> **Variante corta:** *"Soluciones digitales"*
+> **Variante corta:** *"Soluciones digitales"*  
+> **Fuente única de verdad (Tokens):** `brand/brand-tokens.json` (generación automática vía `python scripts/brand_generator.py`)
 
 ---
 
@@ -27,14 +28,16 @@
 | `assets/logos/wolftei-isotipo-signature.png` | Isotipo base transparente para composiciones | Transparente | 192 × 192 px |
 | `assets/logos/wolftei-signature-badge.png` | Panel chevron azul marino para firma de correo | Azul marino `#0C184A`→`#183082` + corte transparente | 304 × 352 px |
 | `assets/logos/favicon.ico` | Ícono de navegador para sitios web | Multi-resolución | `.ico` |
-| `social/wolftei-avatar-dark-1024.png` | Fotos de perfil (GitHub, LinkedIn, Instagram, WhatsApp) | Oscuro `#060913` | 1024 × 1024 px |
+| `social/wolftei-avatar-navy-1024.png` | Avatar oficial de perfil (GitHub, LinkedIn, Instagram, WhatsApp) | Azul marino `#0C184A`→`#183082` + halo `#23A8E4` | 1024 × 1024 px |
+| `social/wolftei-avatar-dark-1024.png` | Variante alternativa con fondo oscuro `#060913` | Oscuro `#060913` | 1024 × 1024 px |
 | `social/wolftei-avatar-dark-256.png` | Avatar histórico optimizado para miniaturas | Oscuro `#030303` | 256 × 256 px |
 
-### Reglas de uso del logo
+### Reglas de uso del logo y superficies
 1. **Nunca apoyar el isotipo sobre fondos blancos o muy claros:** El lobo blanco sobresale intencionalmente fuera del círculo azul (`#1F2685`), por lo que sobre fondo blanco las puntas y orejas se pierden.
-2. **Fondos permitidos para el isotipo transparente** (`wolftei-isotipo-master.webp` / `.png`): Utilizar siempre sobre **azul marino profundo (`#0C184A` → `#162C7A`)** con un halo sutil cian detrás del círculo para separarlo del fondo (como en el banner web y en `wolftei-signature-badge.png`), o sobre superficies oscuras (`#060913`) de alto contraste.
-3. **Avatares con fondo oscuro integrado** (`social/wolftei-avatar-dark-*.png`): Indicados para fotos de perfil en redes sociales con recorte circular o cuadrado.
-4. No deformar proporciones, no cambiar el azul del círculo del isotipo ni recortar los trazos que sobresalen del perímetro circular.
+2. **Avatares de perfil y firma de correo:** Apoyar siempre sobre **azul marino profundo (`#0C184A` → `#183082`)** con halo sutil cian (`#23A8E4`) detrás del círculo.
+3. **Banners grandes, portadas de redes, placas y wallpapers:** Apoyar siempre sobre **fondo negro profundo (`#03050C` / `#020308`)** con resplandor azul/cian.
+4. **Wordmark oficial bicolor:** Escribir `Wolf` en `#FFFFFF` y `TeI` en `#23A8E4` con la tipografía `Exo 2 Bold`.
+5. No deformar proporciones, no cambiar el azul del círculo del isotipo ni recortar los trazos que sobresalen del perímetro circular.
 
 ---
 
@@ -56,11 +59,12 @@ Colores medidos directamente sobre el isotipo maestro, el banner y la web oficia
 
 ---
 
-## 4. Tipografía
+## 4. Tipografía Oficial
 
-* **Web y Material UI (`wolftei.com.ar`):** `Roboto` (`300`, `400`, `500`), con fallback del sistema (`system-ui, -apple-system, "Segoe UI", Arial, sans-serif`).
-* **Firmas de correo HTML:** Pila segura multi-cliente `Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif` (garantiza legibilidad consistente en Outlook, Gmail, Apple Mail y webmails).
-* **Títulos de piezas gráficas / banners:** Sans-serif geométrica de trazo limpio y moderno en peso SemiBold/Bold.
+* **Wordmark y Títulos de Marca (Banners, Portadas, Placas):** `Exo 2` (`700 Bold`) — almacenada en `brand/fonts/Exo2-Bold.ttf`.
+* **Eslogan, Subtítulos y Cuerpo de Marketing:** `Plus Jakarta Sans` (`400 Regular` / `600 SemiBold`) — almacenada en `brand/fonts/PlusJakartaSans-*.ttf`.
+* **Web (`wolftei.com.ar`):** `Roboto` (`300`, `400`, `500`), con fallback del sistema (`system-ui, -apple-system, "Segoe UI", Arial, sans-serif`).
+* **Firmas de correo HTML:** Pila segura multi-cliente `Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif`.
 
 ---
 

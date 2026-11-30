@@ -2,31 +2,47 @@
 Suite de validación automática para el repositorio WolfTeI Branding.
 
 Verifica:
-1. Presencia e integridad de los activos gráficos en la estructura definida.
-2. Transparencia y dimensiones exactas del isotipo destinado a firmas de correo.
-3. Contrato estructural, datos de contacto, eslogan y seguridad de `signature.html`.
-4. Separación de responsabilidades (sin CSS/JS inline) en `preview.html`.
-5. Ausencia de rutas locales absolutas o patrones de secretos en archivos versionables.
+1. Presencia e integridad de los activos gráficos, fuentes y generador.
+2. Validez estructural de `brand/brand-tokens.json` y dimensiones exactas de cada salida.
+3. Transparencia y dimensiones de los PNGs de firma de correo.
+4. Contrato estructural, datos de contacto, eslogan y seguridad de `signature.html`.
+5. Separación de responsabilidades en `preview.html`.
+6. Pruebas unitarias aisladas sobre `scripts/brand_generator.py`.
+7. Ausencia de rutas locales absolutas o patrones de secretos en archivos versionables.
 """
 
+import json
 from pathlib import Path
 import re
 import struct
+import sys
+import tempfile
 import unittest
 
+from PIL import Image
+
 REPO_ROOT = Path(__file__).resolve().parent.parent
+if str(REPO_ROOT / "scripts") not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT / "scripts"))
+
+from brand_generator import WolfTeIBrandGenerator, hex_to_rgb  # noqa: E402
 
 
 class TestWolfTeIBranding(unittest.TestCase):
-    """Pruebas de integridad, diseño y seguridad del repositorio WolfTeI Branding."""
+    """Pruebas de integridad, diseño, generación automática y seguridad del repositorio."""
 
     def test_required_files_exist_and_non_empty(self) -> None:
-        """Verifica que todos los activos y documentos clave existan y no estén vacíos."""
+        """Verifica que todos los activos, tokens, fuentes y documentos clave existan."""
         expected_paths = [
             "README.md",
             "SECURITY_REPORT.md",
             ".gitignore",
             "brand/BRAND_GUIDELINES.md",
+            "brand/brand-tokens.json",
+            "brand/fonts/Exo2-Bold.ttf",
+            "brand/fonts/PlusJakartaSans-Regular.ttf",
+            "brand/fonts/PlusJakartaSans-SemiBold.ttf",
+            "scripts/brand_generator.py",
             "assets/logos/wolftei-isotipo-master.webp",
             "assets/logos/wolftei-isotipo-512.png",
             "assets/logos/wolftei-isotipo-signature.png",
@@ -51,6 +67,27 @@ class TestWolfTeIBranding(unittest.TestCase):
             full_path = REPO_ROOT / rel_path
             self.assertTrue(full_path.is_file(), f"Falta el archivo requerido: {rel_path}")
             self.assertGreater(full_path.stat().st_size, 0, f"Archivo vacío: {rel_path}")
+
+    def test_brand_tokens_and_generated_output_dimensions(self) -> None:
+        """Valida `brand/brand-tokens.json` y comprueba las dimensiones de cada output."""
+        tokens = json.loads((REPO_ROOT / "brand/brand-tokens.json").read_text(encoding="utf-8"))
+
+        self.assertEqual(tokens["brand"]["name"], "WolfTeI")
+        self.assertEqual(tokens["brand"]["slogan"], "Transformando ideas en soluciones digitales.")
+        self.assertEqual(tokens["typography"]["display"]["family"], "Exo 2")
+        self.assertEqual(tokens["typography"]["body"]["family"], "Plus Jakarta Sans")
+        self.assertEqual(tokens["surfaceRules"]["avatarsAndSignatures"], "navyGradient")
+        self.assertEqual(tokens["surfaceRules"]["bannersAndWallpapers"], "darkCanvas")
+
+        for key, spec in tokens["outputs"].items():
+            out_path = REPO_ROOT / spec["path"]
+            self.assertTrue(out_path.is_file(), f"Falta output generado ({key}): {spec['path']}")
+            with Image.open(out_path) as im:
+                self.assertEqual(
+                    list(im.size),
+                    spec["size"],
+                    f"Dimensiones incorrectas para {key} ({spec['path']})",
+                )
 
     def test_signature_png_dimensions_and_alpha_header(self) -> None:
         """Valida formato y dimensiones exactas de todos los PNGs generados para firma."""
@@ -112,7 +149,22 @@ class TestWolfTeIBranding(unittest.TestCase):
         """Verifica que el manual de marca prohíba apoyar el isotipo sobre fondo blanco."""
         guidelines = (REPO_ROOT / "brand/BRAND_GUIDELINES.md").read_text(encoding="utf-8")
         self.assertIn("Nunca apoyar el isotipo sobre fondos blancos", guidelines)
-        self.assertIn("#060913", guidelines)
+        self.assertIn("#0C184A", guidelines)
+        self.assertIn("Exo 2", guidelines)
+
+    def test_brand_generator_unit_helpers(self) -> None:
+        """Prueba conversión hexadecimal, manejo de errores y render aislado en directorio temporal."""
+        self.assertEqual(hex_to_rgb("#23A8E4"), (35, 168, 228))
+        with self.assertRaises(ValueError):
+            hex_to_rgb("#123")
+
+        generator = WolfTeIBrandGenerator()
+        with tempfile.TemporaryDirectory() as tmp_dir:
+            tmp_out = Path(tmp_dir) / "test_avatar.png"
+            generator.render_navy_avatar(128, tmp_out)
+            self.assertTrue(tmp_out.is_file())
+            with Image.open(tmp_out) as im:
+                self.assertEqual(im.size, (128, 128))
 
     def test_no_hardcoded_local_paths_or_secrets(self) -> None:
         """Escanea archivos de texto para prevenir fuga de rutas locales absolutas o secretos."""

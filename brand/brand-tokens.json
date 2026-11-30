@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "1.0.0",
+  "brand": {
+    "name": "WolfTeI",
+    "prefix": "Wolf",
+    "suffix": "TeI",
+    "slogan": "Transformando ideas en soluciones digitales.",
+    "shortSlogan": "Soluciones digitales",
+    "website": "https://wolftei.com.ar",
+    "websiteDisplay": "wolftei.com.ar",
+    "email": "info@wolftei.com.ar",
+    "phone": "+54 9 11 7812-8754",
+    "location": "Buenos Aires, Argentina"
+  },
+  "colors": {
+    "logoCircle": "#1F2685",
+    "accentCyan": "#23A8E4",
+    "accentCyanLight": "#7DD3FC",
+    "navyGradient": ["#0C184A", "#183082"],
+    "darkCanvas": "#03050C",
+    "darkHeroCanvas": "#020308",
+    "darkGlowDeep": "#183696",
+    "webPrimary": "#3F51B5",
+    "webLink": "#1976D2",
+    "textLight": "#FFFFFF",
+    "textLightMuted": "#E2E8F0",
+    "textDark": "#1E293B",
+    "textMuted": "#64748B",
+    "borderLight": "#E2E8F0"
+  },
+  "surfaceRules": {
+    "avatarsAndSignatures": "navyGradient",
+    "bannersAndWallpapers": "darkCanvas",
+    "socialCovers": "darkCanvas",
+    "socialPosts": "darkHeroCanvas"
+  },
+  "typography": {
+    "display": {
+      "family": "Exo 2",
+      "weight": 700,
+      "file": "brand/fonts/Exo2-Bold.ttf"
+    },
+    "body": {
+      "family": "Plus Jakarta Sans",
+      "regularFile": "brand/fonts/PlusJakartaSans-Regular.ttf",
+      "semiBoldFile": "brand/fonts/PlusJakartaSans-SemiBold.ttf"
+    },
+    "emailSafeFallback": [
+      "Segoe UI",
+      "Roboto",
+      "Helvetica Neue",
+      "Arial",
+      "sans-serif"
+    ]
+  },
+  "assets": {
+    "logoMaster": "assets/logos/wolftei-isotipo-master.webp"
+  },
+  "outputs": {
+    "bannerOg": {
+      "path": "assets/banners/wolftei-banner-og.webp",
+      "layout": "horizontal",
+      "size": [1200, 630],
+      "showUrl": true
+    },
+    "bannerHero1080p": {
+      "path": "assets/banners/wolftei-banner-hero-1080p.webp",
+      "layout": "horizontal",
+      "size": [1920, 1080],
+      "showUrl": true
+    },
+    "wallpaper2k": {
+      "path": "assets/wallpapers/wolftei-wallpaper-2k-clean.jpg",
+      "layout": "centered",
+      "size": [2560, 1440],
+      "showUrl": false
+    },
+    "avatarNavy": {
+      "path": "social/wolftei-avatar-navy-1024.png",
+      "layout": "avatar",
+      "size": [1024, 1024]
+    },
+    "linkedinCompanyCover": {
+      "path": "social/covers/linkedin-company-cover.png",
+      "layout": "horizontal",
+      "size": [1128, 191],
+      "showUrl": true,
+      "leftSafePaddingRatio": 0.06
+    },
+    "linkedinPersonalCover": {
+      "path": "social/covers/linkedin-personal-cover.png",
+      "layout": "horizontal",
+      "size": [1584, 396],
+      "showUrl": true,
+      "leftSafePaddingRatio": 0.16
+    },
+    "facebookCover": {
+      "path": "social/covers/facebook-cover.png",
+      "layout": "horizontal",
+      "size": [1640, 624],
+      "showUrl": true,
+      "leftSafePaddingRatio": 0.08
+    },
+    "githubSocialPreview": {
+      "path": "social/covers/github-social-preview.png",
+      "layout": "horizontal",
+      "size": [1280, 640],
+      "showUrl": true
+    },
+    "instagramPostIntro": {
+      "path": "social/posts/wolftei-presentacion-1080x1080.png",
+      "layout": "centered",
+      "size": [1080, 1080],
+      "showUrl": true
+    }
+  }
+}
