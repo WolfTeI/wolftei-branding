@@ -75,9 +75,17 @@ class TestWolfTeIBranding(unittest.TestCase):
             "https://www.instagram.com/wolftei.software/",
             "Transformando ideas en soluciones digitales.",
             "https://raw.githubusercontent.com/WolfTeI/wolftei-branding/main/assets/logos/wolftei-isotipo-signature.png",
+            "background-color:#060913",
         ]
         for snippet in required_snippets:
             self.assertIn(snippet, sig_html, f"Falta dato esperado en signature.html: {snippet}")
+
+        # El contenedor inmediato del logo debe usar fondo oscuro (#060913), nunca blanco
+        self.assertRegex(
+            sig_html,
+            r'style="[^"]*background-color:#060913[^"]*"[^>]*>\s*<a[^>]*>\s*<img[^>]*wolftei-isotipo-signature\.png',
+            "El contenedor del isotipo debe tener fondo oscuro #060913",
+        )
 
         lower_html = sig_html.lower()
         self.assertNotIn("<script", lower_html, "La firma HTML no debe contener scripts")
@@ -90,11 +98,18 @@ class TestWolfTeIBranding(unittest.TestCase):
         preview_html = (REPO_ROOT / "email-signature/preview.html").read_text(encoding="utf-8")
         self.assertIn('href="./preview.css"', preview_html)
         self.assertIn('src="./preview.js"', preview_html)
+        self.assertIn("background-color:#060913", preview_html)
         self.assertNotIn("<style", preview_html.lower())
         self.assertIsNone(
             re.search(r"<script(?![^>]*\bsrc=)[^>]*>", preview_html, re.IGNORECASE),
             "preview.html no debe incluir bloques <script> inline",
         )
+
+    def test_brand_guidelines_prohibits_white_logo_background(self) -> None:
+        """Verifica que el manual de marca prohíba apoyar el isotipo sobre fondo blanco."""
+        guidelines = (REPO_ROOT / "brand/BRAND_GUIDELINES.md").read_text(encoding="utf-8")
+        self.assertIn("Nunca apoyar el isotipo sobre fondos blancos", guidelines)
+        self.assertIn("#060913", guidelines)
 
     def test_no_hardcoded_local_paths_or_secrets(self) -> None:
         """Escanea archivos de texto para prevenir fuga de rutas locales absolutas o secretos."""

@@ -30,9 +30,10 @@
 | `social/wolftei-avatar-dark-256.png` | Avatar histórico optimizado para miniaturas | Oscuro `#030303` | 256 × 256 px |
 
 ### Reglas de uso del logo
-1. **Usar siempre el isotipo con fondo transparente** (`wolftei-isotipo-master.webp` / `.png`) sobre documentos, web, firmas de correo y fondos claros u oscuros.
-2. **Usar el avatar con fondo oscuro** (`social/wolftei-avatar-dark-*.png`) únicamente en recortes circulares o cuadrados de redes sociales donde el fondo transparente genere halos o contraste deficiente.
-3. No deformar proporciones, no cambiar el azul del círculo del isotipo ni agregar sombras pesadas sobre la versión de firma.
+1. **Nunca apoyar el isotipo sobre fondos blancos o muy claros:** El lobo blanco sobresale intencionalmente fuera del círculo azul (`#1F2685`), por lo que sobre fondo blanco las puntas y orejas se pierden.
+2. **Fondos permitidos para el isotipo transparente** (`wolftei-isotipo-master.webp` / `.png`): Utilizar siempre sobre `#060913` (Midnight Wolf), negro o superficies oscuras con alto contraste (como en banners, headers oscuros o el bloque izquierdo de la firma de correo).
+3. **Avatares con fondo oscuro integrado** (`social/wolftei-avatar-dark-*.png`): Indicados para fotos de perfil en redes sociales con recorte circular o cuadrado.
+4. No deformar proporciones, no cambiar el azul del círculo del isotipo ni recortar los trazos que sobresalen del perímetro circular.
 
 ---
 
